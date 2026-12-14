@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080510" />
+  <title>MA FI — The Neon Confession 💜</title>
+  <meta name="description" content="A mysterious, playful, interactive neon-purple romantic confession experience for MA FI, from Mehedi Hasan." />
+  <meta property="og:title" content="MA FI — The Neon Confession 💜" />
+  <meta property="og:description" content="A mysterious, playful, interactive neon-purple romantic confession experience for MA FI, from Mehedi Hasan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF80D5'/%3E%3Cstop offset='50%25' stop-color='%23B45CFF'/%3E%3Cstop offset='100%25' stop-color='%238B35FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23080510'/%3E%3Cpath d='M32 52C32 52 10 38.4 10 23.2C10 16.4 15.2 11 21.8 11C26.2 11 29.8 13.4 32 17C34.2 13.4 37.8 11 42.2 11C48.8 11 54 16.4 54 23.2C54 38.4 32 52 32 52Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg-cosmic: #080510;
+      --bg-midnight: #160B2D;
+      --violet-electric: #8B35FF;
+      --purple-neon: #B45CFF;
+      --pink-soft: #FF80D5;
+      --lavender-glow: #D8B5FF;
+      --white: #FFFFFF;
+      --text-soft: rgba(244, 232, 255, 0.88);
+      --text-muted: rgba(216, 181, 255, 0.72);
+
+      --glass-bg: rgba(22, 11, 45, 0.44);
+      --glass-bg-deep: rgba(13, 6, 28, 0.62);
+      --glass-border: rgba(180, 92, 255, 0.34);
+      --glass-highlight: rgba(255, 128, 213, 0.22);
+
+      --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-cosmic);
+      color: var(--white);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    /* Mobile-first shell centered cleanly on larger viewports */
+    .app-viewport {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(139, 53, 255, 0.16), transparent 60%),
+        radial-gradient(circle at 50% 85%, rgba(255, 128, 213, 0.08), transparent 60%),
+        #05030B;
+      overflow: hidden;
+    }
+
+    .mobile-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      max-height: 920px;
+      background: var(--bg-cosmic);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 500px) and (min-height: 760px) {
+      .mobile-stage {
+        height: min(94dvh, 880px);
+        border-radius: 36px;
+        border: 1px solid rgba(180, 92, 255, 0.26);
+        box-shadow:
+          0 32px 90px rgba(0, 0, 0, 0.88),
+          0 0 80px rgba(139, 53, 255, 0.18),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+    }
+
+    /* ===== LAYER 1 & 2: DEEP COSMIC BACKGROUND + NEBULA + VOLUMETRIC BEAMS ===== */
+    .ambient-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+      transition: filter 1s var(--ease-cinematic), opacity 1s var(--ease-cinematic);
+    }
+
+    .cosmic-base {
+      position: absolute;
+      inset: -12%;
+      background:
+        radial-gradient(ellipse 85% 65% at 20% 18%, rgba(139, 53, 255, 0.28), transparent 60%),
+        radial-gradient(ellipse 75% 60% at 85% 75%, rgba(255, 128, 213, 0.2), transparent 62%),
+        radial-gradient(circle at 50% 50%, #160B2D 0%, #0D071D 50%, #080510 100%);
+      transition: transform 0.6s ease-out;
+    }
+
+    .nebula-cloud {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(56px);
+      mix-blend-mode: screen;
+      opacity: 0.52;
+      animation: nebulaDrift 18s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+
+    .nebula-1 {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(139, 53, 255, 0.55), rgba(180, 92, 255, 0.14) 60%, transparent 75%);
+    }
+
+    .nebula-2 {
+      width: 300px;
+      height: 300px;
+      bottom: -80px;
+      right: -70px;
+      background: radial-gradient(circle, rgba(255, 128, 213, 0.42), rgba(139, 53, 255, 0.14) 60%, transparent 75%);
+      animation-delay: -7s;
+      animation-duration: 22s;
+    }
+
+    .nebula-3 {
+      width: 260px;
+      height: 260px;
+      top: 38%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(180, 92, 255, 0.26), transparent 72%);
+      animation-delay: -3s;
+      animation-duration: 15s;
+    }
+
+    .volumetric-beam {
+      position: absolute;
+      top: -28%;
+      left: 50%;
+      width: 170%;
+      height: 85%;
+      transform: translateX(-50%) rotate(-14deg);
+      background: linear-gradient(
+        180deg,
+        rgba(180, 92, 255, 0.16) 0%,
+        rgba(255, 128, 213, 0.08) 42%,
+        transparent 100%
+      );
+      filter: blur(28px);
+      opacity: 0.72;
+      animation: beamSweep 14s ease-in-out infinite alternate;
+    }
+
+    .cosmic-fog {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 32%, rgba(8, 5, 16, 0.72) 100%);
+    }
+
+    /* Scene-specific lighting adjustments */
+    .mobile-stage[data-scene="entrance"] .nebula-3 { opacity: 0.35; }
+    .mobile-stage[data-scene="connection"] .nebula-1 { transform: translate(30px, 40px) scale(1.1); }
+    .mobile-stage[data-scene="confession"] .nebula-2 { opacity: 0.65; }
+    .mobile-stage[data-scene="proposal"] .nebula-3 {
+      opacity: 0.78;
+      background: radial-gradient(circle, rgba(255, 128, 213, 0.36), rgba(139, 53, 255, 0.3) 50%, transparent 74%);
+    }
+    .mobile-stage[data-scene="yes"] .nebula-2 { opacity: 0.8; }
+    .mobile-stage[data-scene="thinking"] .nebula-1,
+    .mobile-stage[data-scene="thinking"] .nebula-2 { opacity: 0.34; }
+
+    /* ===== LAYER 3: CANVAS STARS, SHOOTING STARS, FIREFLIES & TOUCH PARTICLES ===== */
+    #cosmicCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* ===== LAYER 4: FLOATING DECORATIVE OBJECTS (BUTTERFLIES, GLASS HEARTS, PETALS, FLOWER) ===== */
+    .decor-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .crystal-flower-bg {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -68px;
+      bottom: 64px;
+      opacity: 0.24;
+      filter: drop-shadow(0 0 24px rgba(180, 92, 255, 0.45));
+      animation: slowFloat 11s ease-in-out infinite alternate;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .mobile-stage[data-scene="confession"] .crystal-flower-bg,
+    .mobile-stage[data-scene="proposal"] .crystal-flower-bg {
+      opacity: 0.44;
+      transform: scale(1.06);
+    }
+
+    .floating-glass-heart {
+      position: absolute;
+      opacity: 0.45;
+      filter: drop-shadow(0 0 12px rgba(180, 92, 255, 0.42));
+      animation: heartFloat var(--dur, 12s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .petal {
+      position: absolute;
+      top: -30px;
+      width: 12px;
+      height: 18px;
+      border-radius: 75% 15% 75% 15%;
+      background: linear-gradient(135deg, rgba(255, 128, 213, 0.72), rgba(180, 92, 255, 0.35));
+      box-shadow: 0 0 10px rgba(255, 128, 213, 0.35);
+      opacity: 0;
+      animation: petalFall var(--dur, 14s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .neon-butterfly {
+      position: absolute;
+      width: var(--size, 36px);
+      height: var(--size, 36px);
+      filter: drop-shadow(0 0 10px rgba(180, 92, 255, 0.75)) drop-shadow(0 0 18px rgba(255, 128, 213, 0.45));
+      animation: butterflyPath var(--dur, 16s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+      will-change: transform;
+    }
+
+    .butterfly-wing-left {
+      transform-origin: 50% 50%;
+      animation: wingFlapLeft 0.55s ease-in-out infinite alternate;
+    }
+
+    .butterfly-wing-right {
+      transform-origin: 50% 50%;
+      animation: wingFlapRight 0.55s ease-in-out infinite alternate;
+    }
+
+    /* ===== TOP HUD (PROGRESS + AUDIO CONTROLS) ===== */
+    .top-hud {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 8px;
+      flex-shrink: 0;
+    }
+
+    .hud-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--lavender-glow);
+      font-weight: 600;
+      opacity: 0.88;
+    }
+
+    .hud-brand-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pink-soft);
+      box-shadow: 0 0 10px var(--pink-soft);
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    .progress-track-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .progress-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(216, 181, 255, 0.25);
+      transition: all 0.45s var(--ease-cinematic);
+    }
+
+    .progress-dot.active {
+      width: 20px;
+      background: linear-gradient(90deg, var(--purple-neon), var(--pink-soft));
+      box-shadow: 0 0 12px rgba(255, 128, 213, 0.6);
+    }
+
+    .progress-dot.done {
+      background: rgba(180, 92, 255, 0.65);
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .glass-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(180, 92, 255, 0.34);
+      background: rgba(22, 11, 45, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--lavender-glow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.28s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .glass-icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .glass-icon-btn.active {
+      color: var(--white);
+      border-color: rgba(255, 128, 213, 0.65);
+      background: linear-gradient(135deg, rgba(139, 53, 255, 0.48), rgba(255, 128, 213, 0.28));
+      box-shadow: 0 0 16px rgba(180, 92, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    /* ===== LAYER 5: MAIN SCENE CONTAINER ===== */
+    .scenes-viewport {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      padding: 10px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px) scale(0.985);
+      transition:
+        opacity 0.65s var(--ease-cinematic),
+        transform 0.65s var(--ease-cinematic),
+        visibility 0.65s;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .scene::-webkit-scrollbar { display: none; }
+
+    .scene.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .scene-inner {
+      width: 100%;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* ===== LIQUID GLASS SURFACES ===== */
+    .glass-panel {
+      position: relative;
+      width: 100%;
+      padding: 24px 20px;
+      border-radius: 26px;
+      background: linear-gradient(
+        148deg,
+        rgba(34, 17, 68, 0.56) 0%,
+        rgba(18, 9, 38, 0.52) 55%,
+        rgba(46, 16, 62, 0.44) 100%
+      );
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(180, 92, 255, 0.34);
+      box-shadow:
+        0 20px 50px rgba(4, 2, 12, 0.65),
+        0 0 32px rgba(139, 53, 255, 0.16),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2),
+        inset 0 -1px 1px rgba(255, 128, 213, 0.12);
+      overflow: hidden;
+    }
+
+    .glass-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 128, 213, 0.65), rgba(216, 181, 255, 0.75), transparent);
+      pointer-events: none;
+    }
+
+    .glass-panel::after {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -40%;
+      width: 75%;
+      height: 120%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 68%);
+      pointer-events: none;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    .eyebrow-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--pink-soft);
+      text-shadow: 0 0 12px rgba(255, 128, 213, 0.45);
+      text-align: center;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.68rem, 6.2vw, 2.15rem);
+      font-weight: 600;
+      line-height: 1.24;
+      text-align: center;
+      color: var(--white);
+      text-shadow:
+        0 0 22px rgba(180, 92, 255, 0.55),
+        0 2px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-title em, .highlight-pink {
+      font-style: italic;
+      background: linear-gradient(120deg, #FFFFFF 0%, #D8B5FF 48%, #FF80D5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .story-copy {
+      font-size: 0.96rem;
+      line-height: 1.68;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    .story-copy + .story-copy {
+      margin-top: 12px;
+    }
+
+    .signature-text {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.12rem;
+      color: var(--lavender-glow);
+      text-align: center;
+      text-shadow: 0 0 14px rgba(180, 92, 255, 0.45);
+    }
+
+    /* ===== LIQUID GLASS BUTTONS ===== */
+    .glass-btn {
+      position: relative;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 181, 255, 0.45);
+      background: linear-gradient(
+        135deg,
+        rgba(139, 53, 255, 0.46) 0%,
+        rgba(180, 92, 255, 0.34) 50%,
+        rgba(255, 128, 213, 0.32) 100%
+      );
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow:
+        0 10px 28px rgba(139, 53, 255, 0.34),
+        0 0 20px rgba(255, 128, 213, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.38);
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .glass-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      animation: shimmerSweep 4.5s ease-in-out infinite;
+    }
+
+    .glass-btn:active {
+      transform: scale(0.97);
+    }
+
+    .glass-btn.secondary {
+      background: rgba(22, 11, 45, 0.54);
+      border-color: rgba(216, 181, 255, 0.35);
+      color: var(--lavender-glow);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.18);
+    }
+
+    .glass-btn.secondary::before {
+      display: none;
+    }
+
+    .btn-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ===== HERO CENTERPIECES PER SCENE ===== */
+    /* Scene 1: Mysterious Glass Heart */
+    .heart-orb-stage {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orb-ring {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(180, 92, 255, 0.38);
+      box-shadow: 0 0 36px rgba(139, 53, 255, 0.35), inset 0 0 28px rgba(255, 128, 213, 0.16);
+      animation: pulseRing 3.8s ease-in-out infinite;
+    }
+
+    .orb-ring-outer {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 128, 213, 0.3);
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .center-heart-svg {
+      width: 86px;
+      height: 86px;
+      filter: drop-shadow(0 0 22px rgba(180, 92, 255, 0.72)) drop-shadow(0 0 42px rgba(255, 128, 213, 0.35));
+      animation: slowFloat 4.6s ease-in-out infinite alternate;
+    }
+
+    /* Scene 2: Glowing Pathway Sequence */
+    .pathway-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pathway-track {
+      position: relative;
+      width: 100%;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+    }
+
+    .pathway-line-bg {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 50%;
+      height: 2px;
+      background: rgba(216, 181, 255, 0.18);
+      transform: translateY(-50%);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .pathway-line-fill {
+      width: 20%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--violet-electric), var(--pink-soft));
+      box-shadow: 0 0 14px var(--pink-soft);
+      transition: width 0.55s var(--ease-cinematic);
+    }
+
+    .pathway-node {
+      position: relative;
+      z-index: 2;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #1B0F36;
+      border: 1.5px solid rgba(216, 181, 255, 0.4);
+      transition: all 0.4s ease;
+    }
+
+    .pathway-node.lit {
+      background: var(--pink-soft);
+      border-color: var(--white);
+      box-shadow: 0 0 14px var(--pink-soft), 0 0 24px var(--purple-neon);
+      transform: scale(1.22);
+    }
+
+    .sequence-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-height: 224px;
+      justify-content: center;
+    }
+
+    .seq-line {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: rgba(244, 232, 255, 0.25);
+      text-align: center;
+      transform: translateY(6px);
+      transition: all 0.55s var(--ease-cinematic);
+    }
+
+    .seq-line.revealed {
+      color: var(--text-soft);
+      transform: translateY(0);
+    }
+
+    .seq-line.current {
+      color: var(--white);
+      text-shadow: 0 0 16px rgba(216, 181, 255, 0.45);
+      font-weight: 500;
+    }
+
+    .tap-hint {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lavender-glow);
+      opacity: 0.78;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* Scene 3: Holographic Heart + Crystal Flower */
+    .holo-stage {
+      position: relative;
+      width: 170px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .holo-aura {
+      position: absolute;
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(139, 53, 255, 0.5), rgba(255, 128, 213, 0.45), rgba(216, 181, 255, 0.5), rgba(139, 53, 255, 0.5));
+      filter: blur(22px);
+      opacity: 0.65;
+      animation: spinSlow 10s linear infinite;
+    }
+
+    /* Scene 4: Heart Portal */
+    .portal-stage {
+      position: relative;
+      width: 174px;
+      height: 174px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .portal-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .portal-ring-1 {
+      inset: 0;
+      border: 2px solid transparent;
+      background:
+        linear-gradient(#080510, #080510) padding-box,
+        conic-gradient(from 0deg, #8B35FF, #FF80D5, #D8B5FF, #8B35FF) border-box;
+      opacity: 0.85;
+      animation: spinSlow 12s linear infinite;
+      box-shadow: 0 0 36px rgba(180, 92, 255, 0.45);
+    }
+
+    .portal-ring-2 {
+      inset: 14px;
+      border: 1.5px dashed rgba(255, 128, 213, 0.55);
+      animation: spinReverse 18s linear infinite;
+    }
+
+    .portal-ring-3 {
+      inset: 26px;
+      background: radial-gradient(circle, rgba(180, 92, 255, 0.34), rgba(255, 128, 213, 0.14) 55%, transparent 75%);
+      animation: pulseRing 3s ease-in-out infinite;
+    }
+
+    .proposal-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.48rem, 5.4vw, 1.88rem);
+      font-weight: 700;
+      line-height: 1.26;
+      text-align: center;
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #FFFFFF 0%, #D8B5FF 52%, #FF80D5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(180, 92, 255, 0.55));
+      margin-bottom: 12px;
+    }
+
+    .proposal-body p {
+      font-size: 0.91rem;
+      line-height: 1.62;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    .proposal-body p + p {
+      margin-top: 10px;
+    }
+
+    /* Tap Ripple Feedback */
+    .touch-ripple {
+      position: fixed;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 128, 213, 0.8);
+      box-shadow: 0 0 16px rgba(180, 92, 255, 0.75);
+      transform: translate(-50%, -50%) scale(0.3);
+      pointer-events: none;
+      z-index: 99;
+      animation: rippleOut 0.7s ease-out forwards;
+    }
+
+    /* ===== KEYFRAMES ===== */
+    @keyframes nebulaDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(26px, -22px) scale(1.12); }
+    }
+
+    @keyframes beamSweep {
+      0% { transform: translateX(-52%) rotate(-16deg); opacity: 0.52; }
+      100% { transform: translateX(-46%) rotate(-11deg); opacity: 0.82; }
+    }
+
+    @keyframes slowFloat {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-10px) scale(1.03); }
+    }
+
+    @keyframes heartFloat {
+      0% { transform: translateY(0) translateX(0) rotate(-6deg); }
+      100% { transform: translateY(-24px) translateX(12px) rotate(8deg); }
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.55; }
+      100% {
+        transform: translateY(105vh) translateX(52px) rotate(240deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes butterflyPath {
+      0% { transform: translate(0, 0) rotate(-8deg); }
+      33% { transform: translate(22px, -26px) rotate(6deg); }
+      66% { transform: translate(-18px, -44px) rotate(-4deg); }
+      100% { transform: translate(14px, -14px) rotate(10deg); }
+    }
+
+    @keyframes wingFlapLeft {
+      0% { transform: scaleX(1) rotate(0deg); }
+      100% { transform: scaleX(0.36) rotate(8deg); }
+    }
+
+    @keyframes wingFlapRight {
+      0% { transform: scaleX(1) rotate(0deg); }
+      100% { transform: scaleX(0.36) rotate(-8deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(0.96); opacity: 0.65; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes shimmerSweep {
+      0%, 60% { left: -120%; }
+      100% { left: 150%; }
+    }
+
+    @keyframes rippleOut {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.2s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-viewport">
+    <main class="mobile-stage" id="mobileStage" data-scene="entrance">
+
+      <!-- Layer 1 & 2: Cosmic Nebula & Atmospheric Beams -->
+      <div class="ambient-layer" aria-hidden="true">
+        <div class="cosmic-base" id="cosmicBase"></div>
+        <div class="nebula-cloud nebula-1"></div>
+        <div class="nebula-cloud nebula-2"></div>
+        <div class="nebula-cloud nebula-3"></div>
+        <div class="volumetric-beam"></div>
+        <div class="cosmic-fog"></div>
+      </div>
+
+      <!-- Layer 3: Interactive Stars, Shooting Stars, Fireflies & Celebration Particles -->
+      <canvas id="cosmicCanvas" aria-hidden="true"></canvas>
+
+      <!-- Layer 4: Neon Butterflies, Glass Hearts, Petals & Glowing Crystal Flower -->
+      <div class="decor-layer" id="decorLayer" aria-hidden="true">
+        <!-- Abstract Glowing Crystal Flower SVG -->
+        <svg class="crystal-flower-bg" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="flowerPetal" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF80D5" stop-opacity="0.9" />
+              <stop offset="55%" stop-color="#B45CFF" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#8B35FF" stop-opacity="0.2" />
+            </linearGradient>
+            <radialGradient id="flowerCore" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="45%" stop-color="#FF80D5" />
+              <stop offset="100%" stop-color="#8B35FF" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g transform="translate(110 110)">
+            <path d="M0 -88 C24 -54 24 -22 0 0 C-24 -22 -24 -54 0 -88Z" fill="url(#flowerPetal)" stroke="#D8B5FF" stroke-opacity="0.45" />
+            <path d="M0 -88 C24 -54 24 -22 0 0 C-24 -22 -24 -54 0 -88Z" fill="url(#flowerPetal)" stroke="#D8B5FF" stroke-opacity="0.45" transform="rotate(60)" />
+            <path d="M0 -88 C24 -54 24 -22 0 0 C-24 -22 -24 -54 0 -88Z" fill="url(#flowerPetal)" stroke="#D8B5FF" stroke-opacity="0.45" transform="rotate(120)" />
+            <path d="M0 -88 C24 -54 24 -22 0 0 C-24 -22 -24 -54 0 -88Z" fill="url(#flowerPetal)" stroke="#D8B5FF" stroke-opacity="0.45" transform="rotate(180)" />
+            <path d="M0 -88 C24 -54 24 -22 0 0 C-24 -22 -24 -54 0 -88Z" fill="url(#flowerPetal)" stroke="#D8B5FF" stroke-opacity="0.45" transform="rotate(240)" />
+            <path d="M0 -88 C24 -54 24 -22 0 0 C-24 -22 -24 -54 0 -88Z" fill="url(#flowerPetal)" stroke="#D8B5FF" stroke-opacity="0.45" transform="rotate(300)" />
+            <circle cx="0" cy="0" r="24" fill="url(#flowerCore)" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Top HUD -->
+      <header class="top-hud">
+        <div class="hud-brand">
+          <span class="hud-brand-dot"></span>
+          <span>MA FI</span>
+        </div>
+
+        <div class="progress-track-dots" id="progressDots" aria-label="Story progress">
+          <span class="progress-dot active" data-step="0"></span>
+          <span class="progress-dot" data-step="1"></span>
+          <span class="progress-dot" data-step="2"></span>
+          <span class="progress-dot" data-step="3"></span>
+          <span class="progress-dot" data-step="4"></span>
+        </div>
+
+        <div class="audio-controls">
+          <button type="button" class="glass-icon-btn" id="sfxToggleBtn" aria-label="Toggle sound effects" aria-pressed="false" title="Sound Effects">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <button type="button" class="glass-icon-btn" id="musicToggleBtn" aria-label="Toggle ambient music" aria-pressed="false" title="Ambient Music">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Layer 5: 5 Immersive Scenes -->
+      <div class="scenes-viewport">
+
+        <!-- SCENE 1: THE MYSTERIOUS ENTRANCE -->
+        <section class="scene active" id="scene-entrance" aria-label="Scene 1: The Mysterious Entrance">
+          <div class="scene-inner">
+            <div class="heart-orb-stage" aria-hidden="true">
+              <div class="orb-ring-outer"></div>
+              <div class="orb-ring"></div>
+              <svg class="center-heart-svg" viewBox="0 0 80 80" fill="none">
+                <defs>
+                  <linearGradient id="glassHeart1" x1="10" y1="10" x2="70" y2="70" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FF80D5" stop-opacity="0.92" />
+                    <stop offset="50%" stop-color="#B45CFF" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#8B35FF" stop-opacity="0.88" />
+                  </linearGradient>
+                </defs>
+                <path d="M40 68C40 68 12 49.5 12 29.5C12 20.4 19 13 27.8 13C33.4 13 37.8 16.1 40 20.5C42.2 16.1 46.6 13 52.2 13C61 13 68 20.4 68 29.5C68 49.5 40 68 40 68Z"
+                  fill="url(#glassHeart1)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" />
+                <path d="M23 23C20.5 25.5 19.5 29.5 20.5 33.5" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div class="glass-panel">
+              <p class="eyebrow-label">Chapter 01 • Midnight Signal</p>
+              <h1 class="hero-title" style="margin: 10px 0 14px;">Hey, <em>MA FI</em>... ✨</h1>
+              <p class="story-copy">Something unexpected happened when we started talking.</p>
+              <p class="story-copy">Maybe it was just a random Facebook connection... or maybe something worth exploring.</p>
+            </div>
+
+            <button type="button" class="glass-btn" id="btnEnterUnknown">
+              <span>ENTER THE UNKNOWN ✨</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- SCENE 2: THE UNEXPECTED CONNECTION -->
+        <section class="scene" id="scene-connection" aria-label="Scene 2: The Unexpected Connection">
+          <div class="scene-inner">
+            <div class="pathway-box">
+              <p class="eyebrow-label">Chapter 02 • Glowing Pathway</p>
+
+              <div class="pathway-track" aria-hidden="true">
+                <div class="pathway-line-bg">
+                  <div class="pathway-line-fill" id="pathwayFill"></div>
+                </div>
+                <span class="pathway-node lit" data-node="0"></span>
+                <span class="pathway-node" data-node="1"></span>
+                <span class="pathway-node" data-node="2"></span>
+                <span class="pathway-node" data-node="3"></span>
+                <span class="pathway-node" data-node="4"></span>
+              </div>
+
+              <div class="glass-panel" id="connectionCard">
+                <div class="sequence-lines" id="sequenceLines">
+                  <p class="seq-line revealed current">Funny how life works sometimes...</p>
+                  <p class="seq-line">Two people who didn't know each other suddenly start talking.</p>
+                  <p class="seq-line">No big plans. No expectations. Just a simple conversation.</p>
+                  <p class="seq-line">But somehow, I found myself looking forward to our chats.</p>
+                  <p class="seq-line">Well... I guess that's where this little story begins.</p>
+                </div>
+                <p class="tap-hint" id="connectionHint">Tap card to reveal next line</p>
+              </div>
+            </div>
+
+            <button type="button" class="glass-btn" id="btnConnectionNext">
+              <span id="btnConnectionLabel">CONTINUE THE PATH ✨</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- SCENE 3: THE PLAYFUL CONFESSION -->
+        <section class="scene" id="scene-confession" aria-label="Scene 3: The Playful Confession">
+          <div class="scene-inner">
+            <div class="holo-stage" aria-hidden="true">
+              <div class="holo-aura"></div>
+              <svg class="center-heart-svg" style="width:94px;height:94px;" viewBox="0 0 80 80" fill="none">
+                <defs>
+                  <linearGradient id="holoHeartGrad" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#D8B5FF" stop-opacity="0.95" />
+                    <stop offset="50%" stop-color="#FF80D5" stop-opacity="0.8" />
+                    <stop offset="100%" stop-color="#8B35FF" stop-opacity="0.95" />
+                  </linearGradient>
+                </defs>
+                <path d="M40 68C40 68 12 49.5 12 29.5C12 20.4 19 13 27.8 13C33.4 13 37.8 16.1 40 20.5C42.2 16.1 46.6 13 52.2 13C61 13 68 20.4 68 29.5C68 49.5 40 68 40 68Z"
+                  fill="url(#holoHeartGrad)" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.6" />
+                <path d="M40 58C40 58 21 44 21 30C21 24.4 25.3 20 30.8 20C34.8 20 38.1 22.4 40 25.6C41.9 22.4 45.2 20 49.2 20C54.7 20 59 24.4 59 30C59 44 40 58 40 58Z"
+                  fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1" />
+              </svg>
+            </div>
+
+            <div class="glass-panel">
+              <p class="eyebrow-label">Chapter 03 • A Little Secret</p>
+              <h2 class="hero-title" style="font-size:1.52rem; margin: 10px 0 12px;">Okay, <em>MA FI</em>... here's a little secret.</h2>
+              <p class="story-copy">I've been enjoying getting to know you.</p>
+              <p class="story-copy">Your conversations have made me curious to discover more about you.</p>
+              <p class="story-copy">And honestly...</p>
+              <p class="story-copy highlight-pink" style="font-weight:600;">I'd like to know whether this unexpected connection could become something more.</p>
+            </div>
+
+            <button type="button" class="glass-btn" id="btnToProposal">
+              <span>LET'S GET TO THE POINT 💜</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- SCENE 4: THE PROPOSAL -->
+        <section class="scene" id="scene-proposal" aria-label="Scene 4: The Proposal">
+          <div class="scene-inner" style="gap:14px;">
+            <div class="portal-stage" aria-hidden="true">
+              <div class="portal-ring portal-ring-1"></div>
+              <div class="portal-ring portal-ring-2"></div>
+              <div class="portal-ring portal-ring-3"></div>
+              <svg class="center-heart-svg" style="width:76px;height:76px;" viewBox="0 0 80 80" fill="none">
+                <defs>
+                  <linearGradient id="portalHeartGrad" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FF80D5" />
+                    <stop offset="50%" stop-color="#B45CFF" />
+                    <stop offset="100%" stop-color="#8B35FF" />
+                  </linearGradient>
+                </defs>
+                <path d="M40 68C40 68 12 49.5 12 29.5C12 20.4 19 13 27.8 13C33.4 13 37.8 16.1 40 20.5C42.2 16.1 46.6 13 52.2 13C61 13 68 20.4 68 29.5C68 49.5 40 68 40 68Z"
+                  fill="url(#portalHeartGrad)" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="1.6" />
+              </svg>
+            </div>
+
+            <div class="glass-panel" style="padding:20px 18px;">
+              <h2 class="proposal-heading">MA FI, WILL YOU BE MY GIRLFRIEND? 💜</h2>
+              <div class="proposal-body">
+                <p>I know we're still getting to know each other, and there's so much we haven't discovered yet.</p>
+                <p>But I'd genuinely love the chance to know you better, make you smile, share beautiful moments, and see where this connection takes us.</p>
+                <p style="color:#FFFFFF; font-weight:600;">So... would you like to give us a chance?</p>
+              </div>
+            </div>
+
+            <div class="btn-stack">
+              <button type="button" class="glass-btn" id="btnChooseYes">
+                <span>YES, LET'S TRY 💜</span>
+              </button>
+              <button type="button" class="glass-btn secondary" id="btnChooseThink">
+                <span>LET ME THINK 🤍</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCENE 5A: YES ENDING -->
+        <section class="scene" id="scene-yes" aria-label="Scene 5A: Yes Ending">
+          <div class="scene-inner">
+            <div class="heart-orb-stage" aria-hidden="true">
+              <div class="orb-ring" style="border-color:rgba(255,128,213,0.65);"></div>
+              <svg class="center-heart-svg" style="width:94px;height:94px;" viewBox="0 0 80 80" fill="none">
+                <defs>
+                  <linearGradient id="yesHeartGrad" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="40%" stop-color="#FF80D5" />
+                    <stop offset="100%" stop-color="#8B35FF" />
+                  </linearGradient>
+                </defs>
+                <path d="M40 68C40 68 12 49.5 12 29.5C12 20.4 19 13 27.8 13C33.4 13 37.8 16.1 40 20.5C42.2 16.1 46.6 13 52.2 13C61 13 68 20.4 68 29.5C68 49.5 40 68 40 68Z"
+                  fill="url(#yesHeartGrad)" stroke="#FFFFFF" stroke-width="1.6" />
+              </svg>
+            </div>
+
+            <div class="glass-panel">
+              <p class="eyebrow-label">A Beautiful Beginning</p>
+              <h2 class="hero-title" style="margin:10px 0 14px;">WAIT... <em>REALLY?!</em> 💜</h2>
+              <p class="story-copy">Well, MA FI, you just made this unexpected little connection a lot more special.</p>
+              <p class="story-copy">Here's to getting to know each other, sharing smiles, and creating beautiful memories together.</p>
+              <p class="story-copy" style="color:#D8B5FF; font-style:italic;">With a little excitement...</p>
+              <p class="signature-text">Mehedi Hasan</p>
+            </div>
+
+            <button type="button" class="glass-btn" id="btnReplayYes">
+              <span>EXPERIENCE IT AGAIN</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- SCENE 5B: THINKING ENDING -->
+        <section class="scene" id="scene-thinking" aria-label="Scene 5B: Thoughtful Ending">
+          <div class="scene-inner">
+            <div class="heart-orb-stage" aria-hidden="true">
+              <div class="orb-ring" style="border-color:rgba(216,181,255,0.42);"></div>
+              <svg class="center-heart-svg" style="width:82px;height:82px;" viewBox="0 0 80 80" fill="none">
+                <path d="M40 68C40 68 12 49.5 12 29.5C12 20.4 19 13 27.8 13C33.4 13 37.8 16.1 40 20.5C42.2 16.1 46.6 13 52.2 13C61 13 68 20.4 68 29.5C68 49.5 40 68 40 68Z"
+                  fill="rgba(216,181,255,0.22)" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="1.6" />
+              </svg>
+            </div>
+
+            <div class="glass-panel">
+              <p class="eyebrow-label">No Rush, Always Respect</p>
+              <h2 class="hero-title" style="font-size:1.58rem; margin:10px 0 14px;">That's Completely Okay, <em>MA FI.</em> 🤍</h2>
+              <p class="story-copy">I don't want you to feel rushed or pressured.</p>
+              <p class="story-copy">Take your time. Your feelings and comfort matter.</p>
+              <p class="story-copy">I'd still be happy to get to know you better, if you feel the same.</p>
+              <p class="signature-text">— Mehedi Hasan</p>
+            </div>
+
+            <button type="button" class="glass-btn secondary" id="btnReplayThink">
+              <span>START AGAIN</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         1. DECORATION GENERATOR (NEON BUTTERFLIES, GLASS HEARTS, PETALS)
+         ========================================================= */
+      const decorLayer = document.getElementById("decorLayer");
+
+      const butterflySpecs = [
+        { top: "10%", left: "8%", size: 36, dur: "14s", delay: "0s", c1: "#FF80D5", c2: "#B45CFF" },
+        { top: "18%", right: "10%", size: 30, dur: "17s", delay: "-4s", c1: "#D8B5FF", c2: "#8B35FF" },
+        { top: "68%", left: "6%", size: 28, dur: "19s", delay: "-8s", c1: "#FF80D5", c2: "#8B35FF" },
+        { top: "76%", right: "12%", size: 34, dur: "15s", delay: "-2s", c1: "#B45CFF", c2: "#FF80D5" }
+      ];
+
+      butterflySpecs.forEach((b) => {
+        const el = document.createElement("div");
+        el.className = "neon-butterfly";
+        el.style.top = b.top;
+        if (b.left) el.style.left = b.left;
+        if (b.right) el.style.right = b.right;
+        el.style.setProperty("--size", b.size + "px");
+        el.style.setProperty("--dur", b.dur);
+        el.style.setProperty("--delay", b.delay);
+        el.innerHTML =
+          '<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<g class="butterfly-wing-left">' +
+          '<path d="M31 32C24 14 7 12 9 25C10.5 34 21 35 31 33Z" fill="' + b.c1 + '" fill-opacity="0.58" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1"/>' +
+          '<path d="M31 34C22 36 13 44 17 51C21 57 29 47 31 35Z" fill="' + b.c2 + '" fill-opacity="0.52" stroke="#D8B5FF" stroke-opacity="0.5" stroke-width="1"/>' +
+          '</g>' +
+          '<g class="butterfly-wing-right">' +
+          '<path d="M33 32C40 14 57 12 55 25C53.5 34 43 35 33 33Z" fill="' + b.c1 + '" fill-opacity="0.58" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1"/>' +
+          '<path d="M33 34C42 36 51 44 47 51C43 57 35 47 33 35Z" fill="' + b.c2 + '" fill-opacity="0.52" stroke="#D8B5FF" stroke-opacity="0.5" stroke-width="1"/>' +
+          '</g>' +
+          '<line x1="32" y1="22" x2="32" y2="44" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>' +
+          '</svg>';
+        decorLayer.appendChild(el);
+      });
+
+      const glassHearts = [
+        { top: "24%", left: "16%", w: 22, dur: "11s", delay: "-2s" },
+        { top: "48%", right: "8%", w: 26, dur: "13s", delay: "-5s" },
+        { top: "84%", left: "22%", w: 18, dur: "10s", delay: "-1s" }
+      ];
+
+      glassHearts.forEach((h) => {
+        const el = document.createElement("div");
+        el.className = "floating-glass-heart";
+        el.style.top = h.top;
+        if (h.left) el.style.left = h.left;
+        if (h.right) el.style.right = h.right;
+        el.style.width = h.w + "px";
+        el.style.setProperty("--dur", h.dur);
+        el.style.setProperty("--delay", h.delay);
+        el.innerHTML =
+          '<svg viewBox="0 0 40 40" fill="none">' +
+          '<path d="M20 34C20 34 6 24.8 6 14.8C6 10.2 9.5 6.5 13.9 6.5C16.7 6.5 18.9 8.1 20 10.3C21.1 8.1 23.3 6.5 26.1 6.5C30.5 6.5 34 10.2 34 14.8C34 24.8 20 34 20 34Z" fill="rgba(180,92,255,0.22)" stroke="rgba(255,128,213,0.65)" stroke-width="1.3"/>' +
+          '</svg>';
+        decorLayer.appendChild(el);
+      });
+
+      for (let i = 0; i < 10; i++) {
+        const petal = document.createElement("span");
+        petal.className = "petal";
+        petal.style.left = (Math.random() * 94 + 3) + "%";
+        petal.style.setProperty("--dur", (11 + Math.random() * 8).toFixed(1) + "s");
+        petal.style.setProperty("--delay", (-Math.random() * 14).toFixed(1) + "s");
+        decorLayer.appendChild(petal);
+      }
+
+      /* =========================================================
+         2. COSMIC CANVAS (STARS, FIREFLIES, SHOOTING STARS, BURSTS)
+         ========================================================= */
+      const canvas = document.getElementById("cosmicCanvas");
+      const ctx = canvas.getContext("2d");
+      const stage = document.getElementById("mobileStage");
+      const cosmicBase = document.getElementById("cosmicBase");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+
+      function resizeCanvas() {
+        const rect = stage.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      const stars = Array.from({ length: 65 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 1.4 + 0.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.012 + Math.random() * 0.025,
+        hue: Math.random() > 0.7 ? "#FF80D5" : "#D8B5FF"
+      }));
+
+      const fireflies = Array.from({ length: 16 }, () => ({
+        x: Math.random() * 420,
+        y: Math.random() * 820,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: -0.18 - Math.random() * 0.32,
+        r: 1.3 + Math.random() * 1.8,
+        alpha: 0.35 + Math.random() * 0.55,
+        color: Math.random() > 0.45 ? "180, 92, 255" : "255, 128, 213",
+        trail: []
+      }));
+
+      const shootingStars = [];
+      const bursts = [];
+
+      function spawnShootingStar() {
+        if (prefersReducedMotion) return;
+        shootingStars.push({
+          x: Math.random() * width * 0.8 + width * 0.1,
+          y: Math.random() * height * 0.35,
+          vx: 5 + Math.random() * 3.5,
+          vy: 2.5 + Math.random() * 2,
+          len: 55 + Math.random() * 40,
+          life: 1
+        });
+      }
+
+      function spawnBurst(x, y, count) {
+        const colors = ["#B45CFF", "#FF80D5", "#D8B5FF", "#FFFFFF", "#8B35FF"];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.35;
+          const speed = 1.4 + Math.random() * 4.2;
+          bursts.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.8,
+            size: 1.8 + Math.random() * 2.6,
+            life: 1,
+            decay: 0.014 + Math.random() * 0.014,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      let frameTick = 0;
+      function animateCanvas() {
+        ctx.clearRect(0, 0, width, height);
+        frameTick++;
+
+        // Stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.phase += s.speed;
+          const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = s.hue;
+          ctx.beginPath();
+          ctx.arc(s.x * width, s.y * height, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Fireflies with soft trails
+        if (!prefersReducedMotion) {
+          for (let i = 0; i < fireflies.length; i++) {
+            const f = fireflies[i];
+            f.trail.push({ x: f.x, y: f.y });
+            if (f.trail.length > 7) f.trail.shift();
+
+            f.x += f.vx + Math.sin(frameTick * 0.02 + i) * 0.22;
+            f.y += f.vy;
+
+            if (f.y < -15) { f.y = height + 15; f.trail = []; }
+            if (f.x < -15) f.x = width + 15;
+            if (f.x > width + 15) f.x = -15;
+
+            for (let t = 0; t < f.trail.length; t++) {
+              const pt = f.trail[t];
+              const ratio = (t + 1) / f.trail.length;
+              ctx.fillStyle = "rgba(" + f.color + "," + (f.alpha * ratio * 0.35) + ")";
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, f.r * ratio, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            ctx.fillStyle = "rgba(" + f.color + "," + f.alpha + ")";
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (frameTick % 260 === 90 && Math.random() < 0.75) {
+            spawnShootingStar();
+          }
+        }
+
+        // Shooting stars
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= 0.025;
+          if (st.life <= 0) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+          grad.addColorStop(0, "rgba(255,255,255," + st.life + ")");
+          grad.addColorStop(1, "rgba(180,92,255,0)");
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+          ctx.stroke();
+        }
+
+        // Interactive & celebration bursts
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const p = bursts[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.04;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            bursts.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(animateCanvas);
+      }
+      requestAnimationFrame(animateCanvas);
+
+      // Subtle depth parallax on pointer move
+      stage.addEventListener("pointermove", (e) => {
+        if (prefersReducedMotion) return;
+        const rect = stage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        cosmicBase.style.transform = "translate(" + (-nx * 14) + "px," + (-ny * 14) + "px)";
+      });
+
+      // Touch / click ripple & mini particle sparkle
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) return;
+        const ripple = document.createElement("span");
+        ripple.className = "touch-ripple";
+        ripple.style.left = e.clientX + "px";
+        ripple.style.top = e.clientY + "px";
+        document.body.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 750);
+
+        const rect = stage.getBoundingClientRect();
+        spawnBurst(e.clientX - rect.left, e.clientY - rect.top, 6);
+      });
+
+      /* =========================================================
+         3. WEB AUDIO SYNTHESIS (MUSIC & SFX — OFF BY DEFAULT)
+         ========================================================= */
+      let audioCtx = null;
+      let musicEnabled = false;
+      let sfxEnabled = false;
+      let padTimer = null;
+      let padGain = null;
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playChime(freq, duration) {
+        if (!sfxEnabled) return;
+        const ctxA = ensureAudioCtx();
+        if (!ctxA) return;
+        const now = ctxA.currentTime;
+        const osc = ctxA.createOscillator();
+        const gain = ctxA.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.06, now + duration);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctxA.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+
+      function triggerChordPad() {
+        if (!musicEnabled) return;
+        const ctxA = ensureAudioCtx();
+        if (!ctxA) return;
+        const chords = [
+          [220.0, 261.63, 329.63, 440.0], // Am7 dreamy
+          [174.61, 220.0, 261.63, 392.0], // Fmaj9
+          [196.0, 246.94, 293.66, 392.0], // G6
+          [164.81, 196.0, 246.94, 329.63] // Em7
+        ];
+        let step = 0;
+
+        const playStep = () => {
+          if (!musicEnabled || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const chord = chords[step % chords.length];
+          step++;
+          chord.forEach((f) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.018, now + 1.2);
+            g.gain.linearRampToValueAtTime(0.0001, now + 4.4);
+            osc.connect(g);
+            g.connect(padGain);
+            osc.start(now);
+            osc.stop(now + 4.6);
+          });
+        };
+
+        padGain = ctxA.createGain();
+        padGain.gain.setValueAtTime(0.9, ctxA.currentTime);
+        padGain.connect(ctxA.destination);
+
+        playStep();
+        padTimer = setInterval(playStep, 4200);
+      }
+
+      function stopMusic() {
+        if (padTimer) {
+          clearInterval(padTimer);
+          padTimer = null;
+        }
+        if (padGain && audioCtx) {
+          padGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        }
+      }
+
+      const musicToggleBtn = document.getElementById("musicToggleBtn");
+      const sfxToggleBtn = document.getElementById("sfxToggleBtn");
+
+      musicToggleBtn.addEventListener("click", () => {
+        musicEnabled = !musicEnabled;
+        musicToggleBtn.classList.toggle("active", musicEnabled);
+        musicToggleBtn.setAttribute("aria-pressed", String(musicEnabled));
+        if (musicEnabled) {
+          ensureAudioCtx();
+          triggerChordPad();
+        } else {
+          stopMusic();
+        }
+      });
+
+      sfxToggleBtn.addEventListener("click", () => {
+        sfxEnabled = !sfxEnabled;
+        sfxToggleBtn.classList.toggle("active", sfxEnabled);
+        sfxToggleBtn.setAttribute("aria-pressed", String(sfxEnabled));
+        sfxToggleBtn.innerHTML = sfxEnabled
+          ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>'
+          : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+        if (sfxEnabled) playChime(659.25, 0.35);
+      });
+
+      /* =========================================================
+         4. SCENE NAVIGATION & SEQUENCE LOGIC
+         ========================================================= */
+      const scenes = {
+        entrance: document.getElementById("scene-entrance"),
+        connection: document.getElementById("scene-connection"),
+        confession: document.getElementById("scene-confession"),
+        proposal: document.getElementById("scene-proposal"),
+        yes: document.getElementById("scene-yes"),
+        thinking: document.getElementById("scene-thinking")
+      };
+
+      const stepMap = {
+        entrance: 0,
+        connection: 1,
+        confession: 2,
+        proposal: 3,
+        yes: 4,
+        thinking: 4
+      };
+
+      const progressDots = document.querySelectorAll("#progressDots .progress-dot");
+      let currentScene = "entrance";
+      let celebrationTimer = null;
+
+      function goToScene(name) {
+        if (!scenes[name]) return;
+        scenes[currentScene].classList.remove("active");
+        currentScene = name;
+        scenes[currentScene].classList.add("active");
+        scenes[currentScene].scrollTop = 0;
+        stage.setAttribute("data-scene", name);
+
+        const activeStep = stepMap[name];
+        progressDots.forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === activeStep);
+          dot.classList.toggle("done", idx < activeStep);
+        });
+
+        playChime(587.33, 0.42);
+        spawnBurst(width * 0.5, height * 0.35, 16);
+
+        if (celebrationTimer) {
+          clearInterval(celebrationTimer);
+          celebrationTimer = null;
+        }
+
+        if (name === "yes") {
+          spawnBurst(width * 0.5, height * 0.32, 34);
+          setTimeout(() => spawnBurst(width * 0.3, height * 0.48, 22), 260);
+          setTimeout(() => spawnBurst(width * 0.7, height * 0.48, 22), 480);
+          playChime(783.99, 0.55);
+          celebrationTimer = setInterval(() => {
+            spawnBurst(width * (0.2 + Math.random() * 0.6), height * (0.2 + Math.random() * 0.4), 14);
+          }, 2200);
+        }
+      }
+
+      // Scene 2 interactive sequence state
+      let connectionStep = 0;
+      const seqLines = document.querySelectorAll("#sequenceLines .seq-line");
+      const pathwayNodes = document.querySelectorAll(".pathway-node");
+      const pathwayFill = document.getElementById("pathwayFill");
+      const connectionHint = document.getElementById("connectionHint");
+      const btnConnectionLabel = document.getElementById("btnConnectionLabel");
+
+      function updateConnectionSequence() {
+        seqLines.forEach((line, idx) => {
+          line.classList.toggle("revealed", idx <= connectionStep);
+          line.classList.toggle("current", idx === connectionStep);
+        });
+        pathwayNodes.forEach((node, idx) => {
+          node.classList.toggle("lit", idx <= connectionStep);
+        });
+        const pct = ((connectionStep + 1) / seqLines.length) * 100;
+        pathwayFill.style.width = pct + "%";
+
+        if (connectionStep >= seqLines.length - 1) {
+          btnConnectionLabel.textContent = "THERE'S SOMETHING ELSE...";
+          connectionHint.textContent = "Pathway complete ✨";
+        } else {
+          btnConnectionLabel.textContent = "CONTINUE THE PATH ✨";
+          connectionHint.textContent = "Tap card or button (" + (connectionStep + 1) + "/5)";
+        }
+      }
+
+      function advanceConnectionOrProceed() {
+        if (connectionStep < seqLines.length - 1) {
+          connectionStep++;
+          updateConnectionSequence();
+          playChime(523.25 + connectionStep * 55, 0.3);
+          spawnBurst(width * (0.15 + connectionStep * 0.18), height * 0.24, 8);
+        } else {
+          goToScene("confession");
+        }
+      }
+
+      function resetExperience() {
+        connectionStep = 0;
+        updateConnectionSequence();
+        goToScene("entrance");
+      }
+
+      // Button Event Bindings
+      document.getElementById("btnEnterUnknown").addEventListener("click", () => {
+        connectionStep = 0;
+        updateConnectionSequence();
+        goToScene("connection");
+      });
+
+      document.getElementById("connectionCard").addEventListener("click", () => {
+        if (connectionStep < seqLines.length - 1) {
+          advanceConnectionOrProceed();
+        }
+      });
+
+      document.getElementById("btnConnectionNext").addEventListener("click", advanceConnectionOrProceed);
+      document.getElementById("btnToProposal").addEventListener("click", () => goToScene("proposal"));
+      document.getElementById("btnChooseYes").addEventListener("click", () => goToScene("yes"));
+      document.getElementById("btnChooseThink").addEventListener("click", () => goToScene("thinking"));
+      document.getElementById("btnReplayYes").addEventListener("click", resetExperience);
+      document.getElementById("btnReplayThink").addEventListener("click", resetExperience);
+    })();
+  </script>
+</body>
+</html>
